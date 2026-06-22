@@ -154,6 +154,16 @@ h1 {
   border-radius: 18px;
   font-weight: 700;
   cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(53, 88, 202, 0.2);
+}
+
+.button:active {
+  transform: translateY(0);
 }
 
 .button.primary {
@@ -183,6 +193,12 @@ h1 {
 .text-button {
   color: var(--primary);
   font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.text-button:hover {
+  opacity: 0.7;
 }
 
 .language-list,
@@ -231,9 +247,14 @@ h1 {
 .practice-card {
   display: grid;
   gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.practice-card h4 {
+.practice-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(53, 88, 202, 0.15);
+}
   margin: 0;
 }
 
@@ -285,6 +306,17 @@ h1 {
   gap: 8px;
   color: var(--muted);
   font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.post-card .post-actions button:hover {
+  color: var(--accent);
+  transform: scale(1.05);
+}
+
+.post-card .post-actions button:active {
+  transform: scale(0.95);
 }
 
 .settings-row {
@@ -304,6 +336,17 @@ h1 {
   background: var(--surface);
   font-weight: 700;
   color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pill:hover {
+  background: var(--surface-strong);
+  transform: scale(1.05);
+}
+
+.pill:active {
+  transform: scale(0.95);
 }
 
 .bottom-nav {

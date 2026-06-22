@@ -69,7 +69,7 @@ function buildLanguageList() {
 function buildFeed() {
   const feed = document.getElementById('feed');
   feed.innerHTML = '';
-  feedPosts.forEach((post) => {
+  feedPosts.forEach((post, idx) => {
     const card = document.createElement('article');
     card.className = 'post-card';
     card.innerHTML = `
@@ -86,8 +86,8 @@ function buildFeed() {
       </div>
       <div class="comment-suggestion">${post.aiComment}</div>
       <div class="post-actions">
-        <button>❤️ ${post.likes}</button>
-        <button>💬 ${post.comments}</button>
+        <button onclick="likeFeed(${idx})">❤️ <span id="likes-${idx}">${post.likes}</span></button>
+        <button onclick="commentFeed(${idx})">💬 <span id="comments-${idx}">${post.comments}</span></button>
       </div>
     `;
     feed.appendChild(card);
@@ -97,7 +97,7 @@ function buildFeed() {
 function buildPracticeList() {
   const practiceList = document.getElementById('practice-list');
   practiceList.innerHTML = '';
-  practiceItems.forEach((item) => {
+  practiceItems.forEach((item, idx) => {
     const card = document.createElement('div');
     card.className = 'practice-card';
     card.innerHTML = `
@@ -106,7 +106,7 @@ function buildPracticeList() {
         <h4>${item.title}</h4>
       </div>
       <p>${item.description}</p>
-      <button class="button secondary">Start ${item.type}</button>
+      <button class="button secondary" onclick="startPractice(${idx}, '${item.type}', '${item.language}')">Start ${item.type}</button>
     `;
     practiceList.appendChild(card);
   });
@@ -117,6 +117,56 @@ function init() {
   buildFeed();
   buildPracticeList();
   showSection('home');
+}
+
+function likeFeed(idx) {
+  feedPosts[idx].likes++;
+  document.getElementById(`likes-${idx}`).textContent = feedPosts[idx].likes;
+}
+
+function commentFeed(idx) {
+  alert(`💬 Comment section for ${feedPosts[idx].author}'s post:\n\n"${feedPosts[idx].captionEnglish}"\n\nYou can reply here!`);
+}
+
+function startPractice(idx, type, language) {
+  if (type === 'Shadowing') {
+    alert(`🎧 ${language} Shadowing Practice\n\n1. Listen to the native speaker\n2. Repeat immediately after\n3. Try to match the pronunciation and intonation\n\nClick OK to start listening...`);
+    alert(`Playing audio: "これはテスト文です。" (This is a test sentence.)\n\nNow it's your turn to repeat!`);
+  } else if (type === 'Dictation') {
+    const userInput = prompt(`🎧 ${language} Dictation\n\nYou hear:\n"I am learning languages every day."\n\nType what you heard:`);
+    if (userInput) {
+      alert(`Great job! Your input:\n"${userInput}"\n\nAI Feedback: Good attempt! Make sure to catch all the words carefully.`);
+    }
+  }
+}
+
+function toggleSetting(element) {
+  const pill = element.querySelector('.pill');
+  const states = { 'Public': 'Private', 'Private': 'Public', 'On': 'Off', 'Off': 'On', 'Enabled': 'Disabled', 'Disabled': 'Enabled', 'Active': 'Inactive', 'Inactive': 'Active' };
+  const current = pill.textContent;
+  pill.textContent = states[current] || current;
+}
+
+function createPost() {
+  const caption = prompt('Write your learning caption in your target language:');
+  if (caption) {
+    const english = prompt('English translation:');
+    if (english) {
+      const newPost = {
+        author: 'You',
+        privacy: 'Public',
+        caption: caption,
+        captionEnglish: english,
+        aiComment: '✨ Great post! Keep up the consistent practice. Your progress is visible!',
+        likes: 0,
+        comments: 0,
+        language: 'Japanese'
+      };
+      feedPosts.unshift(newPost);
+      buildFeed();
+      alert('✅ Post created successfully!');
+    }
+  }
 }
 
 window.addEventListener('DOMContentLoaded', init);
