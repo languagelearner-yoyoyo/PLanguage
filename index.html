@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PLanguage</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="badge">Daily</div>
+        <h1>PLanguage</h1>
+        <p>Learn languages through social moments and daily practice.</p>
+      </div>
+      <button class="profile-button" aria-label="Open profile">
+        <span>👋</span>
+      </button>
+    </header>
+
+    <main class="page">
+      <section class="section hero-card" data-section="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Welcome back</p>
+          <h2>Finish your daily language journey</h2>
+          <p>Practice Japanese and English with posts, voice exercises, AI feedback, and friendly motivation.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="button primary" onclick="showSection('feed')">Open feed</button>
+          <button class="button secondary" onclick="showSection('practice')">Start practice</button>
+        </div>
+      </section>
+
+      <section class="section card language-card" data-section="home">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">Your languages</p>
+            <h3>Learning plan</h3>
+          </div>
+          <button class="text-button" onclick="showSection('settings')">Edit</button>
+        </div>
+        <div class="language-list" id="language-list"></div>
+      </section>
+
+      <section class="section" id="feed-section" data-section="feed" hidden>
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Feed</p>
+            <h3>Language diary</h3>
+          </div>
+          <button class="text-button" onclick="showSection('home')">Back</button>
+        </div>
+        <div id="feed"></div>
+      </section>
+
+      <section class="section" id="practice-section" data-section="practice" hidden>
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Practice</p>
+            <h3>Shadowing + Dictation</h3>
+          </div>
+          <button class="text-button" onclick="showSection('home')">Back</button>
+        </div>
+        <div class="practice-grid" id="practice-list"></div>
+      </section>
+
+      <section class="section" id="settings-section" data-section="settings" hidden>
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Settings</p>
+            <h3>Personalize your app</h3>
+          </div>
+          <button class="text-button" onclick="showSection('home')">Back</button>
+        </div>
+        <div class="card settings-card">
+          <label class="settings-row">
+            <div>
+              <strong>Account visibility</strong>
+              <p>Public profile lets others see your posts.</p>
+            </div>
+            <button class="pill">Public</button>
+          </label>
+          <label class="settings-row">
+            <div>
+              <strong>Daily reminder</strong>
+              <p>Receive a prompt to complete your language task.</p>
+            </div>
+            <button class="pill">On</button>
+          </label>
+          <label class="settings-row">
+            <div>
+              <strong>Content types</strong>
+              <p>Photos, short clips, voice entries, captions.</p>
+            </div>
+            <button class="pill">Enabled</button>
+          </label>
+          <label class="settings-row">
+            <div>
+              <strong>AI feedback</strong>
+              <p>Instant grammar guidance and friendly practice notes.</p>
+            </div>
+            <button class="pill">Active</button>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" onclick="showSection('home')"><span>🏠</span><span>Home</span></button>
+      <button class="nav-item" onclick="showSection('feed')"><span>📝</span><span>Feed</span></button>
+      <button class="nav-item" onclick="showSection('practice')"><span>🎧</span><span>Practice</span></button>
+      <button class="nav-item" onclick="showSection('settings')"><span>⚙️</span><span>Settings</span></button>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

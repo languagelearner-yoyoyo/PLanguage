@@ -1,0 +1,17 @@
+Please follow the below requirements to build an app, not a website.
+
+This app is for people to learn languages by finishing daily tasks randomly provided by the apps.
+
+UI: fancy, elegant, professional, easy to use. Make a phone only website, after i confirm the UI is fine, you can build the app after that.
+
+Here are the functions:
+
+1. Every user can choose to learn more than one language. In the first version, this app at least need to include Japanese and English. 
+
+2. Like a socail media, users can choose their account to be private or public. Every user can upload their photos, videos, music and caption about their language learning process or diary as a post. They need to write thieir captions in their target languages for practiceing the languages. 
+
+3. Every post contains a like and a comment part, there is an AI generating comment in the comment session. The AI will point out the grammar mistakes, unnatural sentences that the users made in the post and give a polish version of the caption. Moreover, AI need to reply like a friend, giving the reaction about the post, liking cheering the user up. 
+
+4. Shadowing and Dictation function: this app provide a short clip or recording made by native speaker from online everyday for users to practice their speaking and listening. shadowing is a technique where a learner listens to a native speaker and repeats the words in the aloud immediately as they hear them ; Dictation is a language learning exercise where you listen to audio in your target language and type what you hear. In this function, users can record their vioce when they are doing the shadowing practise or type the sentences when they are doing the dictation practise. After finished the pratice, AI will give the feedback about it. 
+
+5. Add settings, options, etc, basic functions like other usual apps. You may copy/refernce other apps design.
